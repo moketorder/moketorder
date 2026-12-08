@@ -2893,6 +2893,7 @@
         .dh { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
         .dh-w { font-size: 13px; font-weight: 700; color: #8b9682; }   /* 안내사항 이름표(입금·배달·취소·일정)와 같은 크기·굵기 (사장님 요청 — 통일감) */
         .dh-d { font-size: 14px; font-weight: 700; color: #16200f; font-variant-numeric: tabular-nums; }
+        .cf-date .dh-d.dh-pick { color: var(--nego-orange); }   /* [신규 2026-12-08] 주문 확인의 픽업일 날짜를 모켓 주황으로 (사장님 요청) */
         .dh .mk { align-self: center; margin-left: 0; }
         .cf-date { color: #16200f !important; margin-bottom: 4px !important; }
         .cf-merge-note span { background: #e6f3dd !important; color: #2f6e12 !important; border-radius: 4px !important; padding: 1px 6px !important; }
@@ -13013,7 +13014,7 @@
            '배송일' 작은 회색 + 날짜 검정 굵게 + (오늘이면) 초록 '당일배송'·'당일픽업' 마크 (사장님 요청 — 상품 카드 '당일배송'과 같은 말) */
         function gDayHead(word, label, isToday, extra) {
             const d = String(label || '').replace(/(\d+)월\s*(\d+)일\s*\(/, '$1월 $2일 (');
-            return `<span class="dh"><span class="dh-w">${word}</span><span class="dh-d">${d}</span>${isToday ? (word === '픽업일' ? '<span class="mk mk-pick">당일픽업</span>' : '<span class="mk mk-good">당일배송</span>') : ''}${extra || ''}</span>`;
+            return `<span class="dh"><span class="dh-w">${word}</span><span class="dh-d${word === '픽업일' ? ' dh-pick' : ''}">${d}</span>${isToday ? (word === '픽업일' ? '<span class="mk mk-pick">당일픽업</span>' : '<span class="mk mk-good">당일배송</span>') : ''}${extra || ''}</span>`;
         }
         function gCartDayOf(p) {
             if (!p) return '';
