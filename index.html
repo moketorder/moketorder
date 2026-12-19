@@ -14747,7 +14747,7 @@
                 (s.optionTotal ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>옵션 합계</span><span>${s.optionTotal.toLocaleString()}원</span></div>` : ``) +
                 (s.feeUnit ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>사다드림 대행료</span><span>${s.feeUnit.toLocaleString()}원</span></div>` : ``) +
                 (s.feeUnit ? gAgencyFeeTable(s.p) : ``) +
-                (!s.feeUnit && s.p && gBool(s.p.useOptions, true) && gBool(s.p.useAgencyFee) && gBool(s.p.agencyFeeIncl) ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>사다드림 대행료</span><span>대행료 포함입니다</span></div>` : ``) +   /* [신규 2026-12-19] */
+                (!s.feeUnit && s.p && gBool(s.p.useOptions, true) && gBool(s.p.useAgencyFee) && gBool(s.p.agencyFeeIncl) ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>사다드림 대행료</span><span>대행료 포함 금액입니다</span></div>` : ``) +   /* [신규 2026-12-19] */
                 `<div style="display:flex; align-items:center; justify-content:space-between; margin:0 0 10px;">` +   /* [수정 2026-11-06] 윗줄은 아래 칸 밑줄과 겹쳐 뺐다 (창 통일) */
                 `<span style="font-size:13px; font-weight:800; color:#767a6c;">수량</span>` +
                 `<div style="display:flex; align-items:center; gap:8px;">` +
