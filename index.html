@@ -10776,7 +10776,7 @@
                 });
 
                 // [신규 2026-11-16] 옵션마다 재고를 적은 상품은 상품 재고 대신 옵션 재고를 따른다 (사장님 요청 — 상품 재고를 따로 안 적어도 되게)
-                freshData.forEach(fp => { const s = gOptFollowStock(fp); if (s !== null) fp.stock = s; });
+                freshData.forEach(fp => { const s = gOptFollowStock(fp); if (s !== null) fp.stock = (s === Infinity ? '' : s); });   // [수정 2026-12-19] 무제한 옵션이 섞이면 상품도 무제한
 
                 console.log("[Data Sync] 최종 유효 데이터:", freshData);
 
@@ -13893,7 +13893,9 @@
             let best = null;
             p.options.forEach(g => {
                 const items = (g && Array.isArray(g.items)) ? g.items.filter(Boolean) : [];
-                if (!items.length || items.some(it => gOptBaseStock(it) === null)) return;
+                /* [수정 2026-12-19] 수량을 적은 항목이 하나라도 있으면 옵션 수량을 따른다 (사장님 요청 — 상품 기본 수량이 0이어도). 수량을 안 적은 항목이 섞여 있으면 그 묶음은 무제한 */
+                if (!items.length || !items.some(it => gOptBaseStock(it) !== null)) return;
+                if (items.some(it => gOptBaseStock(it) === null)) { best = best === null ? Infinity : best; return; }
                 const sum = items.reduce((a, it) => a + (gOptRemain(p, g.name, it) || 0), 0);
                 best = best === null ? sum : Math.min(best, sum);
             });
