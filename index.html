@@ -12327,7 +12327,9 @@
         (function () {
             let q = 0;
             const go = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { gFitSaleTxt(); } catch (e) { } }); };
-            const start = () => { try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) { } window.addEventListener('resize', go); go(); };
+            const start = () => { try { new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); } catch (e) { } window.addEventListener('resize', go); go();
+                // 글꼴을 다 받으면 글자 넓이가 바뀐다 — 맞춘 표시를 지우고 다시 맞춘다
+                try { document.fonts && document.fonts.ready.then(() => { document.querySelectorAll('.thumb-sale.txt').forEach(el => { delete el.dataset.fitW; }); go(); }); } catch (e) { } };
             if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
         })();
         function gDiscLabelOf(p) { return gDiscAmountOf(p) > 0 ? `${gDiscAmountOf(p).toLocaleString()}원 할인` : `${gDiscountRateOf(p)}% 할인`; }
