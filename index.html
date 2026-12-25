@@ -5400,7 +5400,7 @@
 
             // [추가] 공동구매 상품과 일반(상시/과일) 상품 혼합 주문 시 안내 (최우선순위)
             if (hasReserve && hasAnyRegular && gCartDays().length >= 2) {   // [수정 2026-11-06] 받는 날이 모두 같으면 합배송 안내를 안 띄운다
-                const msg = `<div class="sm-title">합배송 안내</div>${gNote('info', '배달일', `담으신 상품은 가장 늦은 입고일${maxDateStr ? `인 <b>${maxDateStr}</b>` : ''}에 한 번에 배달돼요.`)}`;
+                const msg = `<div class="sm-title">합배송 안내</div>${gNote('info', '배달일', `상품 중 가장 늦은 입고일${maxDateStr ? `인 <b style="color:#ea580c;">${maxDateStr}</b>` : ''}에 한꺼번에 배달돼요.`)}`;
                 // [수정] 안내창을 따로 띄우지 않고 합배송 목록과 한 창에 묶어서 보여준다.
                 holidayConfirmedStatus = true;
                 cutoffConfirmedStatus = true;
@@ -5432,7 +5432,7 @@
             // [신규] 예약배송 모드일 때는 마감 시각 조건 없이 예약배송용 배달안내 팝업을 우선 활성화
             if (gHasFutureReserveInCart()) {   // [수정 2026-09-30] 뒷날 상품이 있을 때만
                 showModal = true;
-                msg = `<div class="sm-title">합배송 안내</div>${gNote('info', '배달일', `담으신 상품은 가장 늦은 입고일${maxDateStr ? `인 <b>${maxDateStr}</b>` : ''}에 한 번에 배달돼요.`)}`;
+                msg = `<div class="sm-title">합배송 안내</div>${gNote('info', '배달일', `상품 중 가장 늦은 입고일${maxDateStr ? `인 <b style="color:#ea580c;">${maxDateStr}</b>` : ''}에 한꺼번에 배달돼요.`)}`;
             } else if (gTodayAfterClose(new Date())) {
                 if (hasAnyRegular) {
                     showModal = true;
