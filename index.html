@@ -6592,7 +6592,8 @@
                 `<p class="kv"><span class="k">배달/픽업 시간</span><span>영업일 ${E(String(H.delivery || '').split('~')[0].trim())}부터</span></p>` +   // [수정 2026-12-25] '영업일 오후 3시부터' — 운영시간 배달 칸의 앞 시각 + '부터' (사장님 요청) · [수정 2026-10-03] '배달 운영'으로 바꿨다가 다시 '배달 시간'으로 (사장님 요청) · [수정 2026-12-25] '배달/픽업 시간' (사장님 요청). 시간은 주문관리 운영시간(store_hours.delivery)
                 `<p class="kv"><span class="k">배달 쉬는 날</span><span>일요일 · 임시휴무일</span></p></div>` +
                 // [수정 2026-10-03] 배달 풀이 한 줄도 표 아래에 같이 둔다 — 홈 '매장 안내'와 메뉴 '운영시간' 창이 똑같이 보이게 (사장님 요청)
-                `<p class="hm-note">배달은 <b>${E(H.delivery)}</b> 사이에 순서대로 갖다 드려요. 배달이 끝나면 개별 문자로 알려 드려요.</p>`;
+                // [수정 2026-12-25] '오후 3시부터 순차적으로' (사장님 요청) — 배달 시간에서 시작 시각만 쓴다
+                `<p class="hm-note"><b>${E(String(H.delivery || '').split('~')[0].trim())}부터</b> 순차적으로 배달돼요. 배달이 완료되면 문자로 알려드려요.</p>`;
         }
         async function openHoursModal() {
             const side = document.getElementById('side-menu');
