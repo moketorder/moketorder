@@ -13757,6 +13757,7 @@
             const out = [], seen = new Set();
             items.forEach(it => {
                 const p = buy.find(x => it.sid && x.sid === it.sid) || buy.find(x => x.name === it.name);
+                if (p && gKindOf(p) === 'veg') return;   // [신규 2026-12-25] 야채는 '주문이 많아요'에서 뺀다 (사장님 요청)
                 if (p && !seen.has(p)) { seen.add(p); out.push(p); }
             });
             return out;
