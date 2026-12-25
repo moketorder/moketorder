@@ -14768,6 +14768,10 @@
 
             // 하단: 수량 + 금액 + 담기
             const canAdd = s.errors.length === 0;
+            /* [신규 2026-12-25] 옵션마다 수량을 고르는 상품(여러 개 선택 + 수량 선택)은 아래 '수량' 줄을 뺀다 (사장님 요청 — 수량이 두 군데라 헷갈렸다).
+               이때 전체 수량은 늘 1 — 옵션 수량으로만 정한다 */
+            const _itemQty = (s.groups || []).some(g => g && g.selectType === 'multi' && gBool(g.allowQty));
+            if (_itemQty && st.count !== 1) { st.count = 1; return renderOptionModal(); }
             // [수정] 금액은 '상품 1개 기준'으로 먼저 보여주고, 수량은 합계 바로 위에 둔다.
             //  대행료도 개당 금액(4,000원)만 적어, 아래 합계가 (1개 금액 × 수량)으로 자연스럽게 읽히게 한다.
             foot.innerHTML =
@@ -14775,13 +14779,14 @@
                 (s.feeUnit ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>사다드림 대행료</span><span>${s.feeUnit.toLocaleString()}원</span></div>` : ``) +
                 (s.feeUnit ? gAgencyFeeTable(s.p) : ``) +
                 (!s.feeUnit && s.p && gBool(s.p.useOptions, true) && gBool(s.p.useAgencyFee) && gBool(s.p.agencyFeeIncl) ? `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#767a6c; margin-bottom:6px;"><span>사다드림 대행료</span><span>대행료 포함 금액입니다</span></div>` : ``) +   /* [신규 2026-12-19] */
+                (_itemQty ? `` :
                 `<div style="display:flex; align-items:center; justify-content:space-between; margin:0 0 10px;">` +   /* [수정 2026-11-06] 윗줄은 아래 칸 밑줄과 겹쳐 뺐다 (창 통일) */
                 `<span style="font-size:13px; font-weight:800; color:#767a6c;">수량</span>` +
                 `<div style="display:flex; align-items:center; gap:8px;">` +
                 `<button onclick="changeOptionCount(-1)" style="width:30px; height:30px; border:1.5px solid #e2e8da; background:#fff; border-radius:8px; font-size:16px; font-weight:800; cursor:pointer;">-</button>` +
                 `<span style="min-width:28px; text-align:center; font-size:15px; font-weight:900;">${st.count}</span>` +
                 `<button onclick="changeOptionCount(1)" style="width:30px; height:30px; border:1.5px solid #e2e8da; background:#fff; border-radius:8px; font-size:16px; font-weight:800; cursor:pointer;">+</button>` +
-                `</div></div>` +
+                `</div></div>`) +
                 `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">` +
                 `<span style="font-size:14px; font-weight:900;">합계</span>` +
                 `<span style="font-size:20px; font-weight:900; color:var(--nego-orange);">${s.payTotal.toLocaleString()}원</span>` +
